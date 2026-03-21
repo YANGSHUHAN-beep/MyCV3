@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨舒涵 - HRIS专家 | 个人简历</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Header Section */
+        .header {
+            background: var(--gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        .header-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            margin-bottom: 2rem;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+
+        /* Navigation */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            padding: 0 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Education Section */
+        .education {
+            background: var(--white);
+        }
+
+        .edu-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .edu-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-card .school {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-card .time {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--bg-light);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.4rem;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline-company {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .timeline-time {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-container {
+                gap: 1rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.4rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="home">
+        <div class="header-content">
+            <img src="profile.jpg" alt="杨舒涵" class="profile-img">
+            <h1>杨舒涵</h1>
+            <p class="subtitle">HRIS专家 / 人力资源产品经理</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>15012750510</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>shuhan1514@126.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-flag"></i>
+                    <span>中共党员</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>1992.05</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#home">首页</a>
+            <a href="#education">教育背景</a>
+            <a href="#experience">工作经历</a>
+            <a href="#skills">个人技能</a>
+        </div>
+    </nav>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <h2 class="section-title">教育背景</h2>
+        <div class="edu-cards">
+            <div class="edu-card">
+                <h3><i class="fas fa-graduation-cap"></i> 硕士研究生</h3>
+                <p class="school">英国伯明翰大学（QS排名前100）</p>
+                <p class="major">人力资源管理专业</p>
+                <p class="time">2014.09 - 2015.09</p>
+            </div>
+            <div class="edu-card">
+                <h3><i class="fas fa-university"></i> 大学本科</h3>
+                <p class="school">北京体育大学（211）</p>
+                <p class="major">公共事业管理专业，学士</p>
+                <p class="time">2010.09 - 2014.06</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <h2 class="section-title">工作经历</h2>
+        <div class="timeline">
+            <!-- Current Position -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">HR产品经理</h3>
+                        <p class="timeline-company">招商局金融科技有限公司</p>
+                    </div>
+                    <span class="timeline-time">2023.06 - 至今</span>
+                </div>
+                <div class="timeline-content">
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">2年以上服务于集团总部的招商局集团人力资源数字化转型项目</p>
+                    <ul>
+                        <li><span class="highlight">推进供应商的工作有序开展</span>：编写子计划、周计划、交付物demo等材料，制定项目运作机制和方法论，制定和落地质量评审机制方案，对供应商日常计划提标准和要求，日滚动审核交付物并建议，组织外部专家现场评审，持续提高供应商的交付工作质量。</li>
+                        <li><span class="highlight">推进招商局完成人力资源管理系统国产化替代</span>：参与二级公司综合调研、实施方案宣贯、系统配置、用户培训、需求收集与响应、历史数据迁移、上线后初始化数据导入等实施工作，从0到1搭建"数智化平台"，成为集团认证的第一批HR数字化人才。</li>
+                        <li><span class="highlight">助力招商局完成国资委薪酬管理"三全"目标</span>：协助构建全级次企业薪酬查询平台，实现与国资委数据交换平台对接、数据上报。分批次推进集团薪酬系统优化升级，独立负责招商太平湾、招商平安资产的全线上管理，顺利完成国资委"1230"阶段目标。</li>
+                        <li><span class="highlight">推动高管薪酬/职称申报等其他人力系统的优化建设</span>：通过定期收集子公司系统优化需求、评估分析、专题研讨等多种工作方式，对人力系统提出400+优化诉求。确保各人力系统日常稳定运营，对全集团人力资源的高效和稳定工作有贡献作用。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- IBM -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">HR咨询顾问</h3>
+                        <p class="timeline-company">国际商业机器科技（深圳）有限公司（IBM）</p>
+                    </div>
+                    <span class="timeline-time">2017.10 - 2023.05</span>
+                </div>
+                <div class="timeline-content">
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">5年以上国内集团型企业的人力资源管理咨询和系统实施项目经验</p>
+                    <ul>
+                        <li><span class="highlight">咨询调研人力资源专项业务</span>：2018年研究中国移动10+分子公司的薪酬体系、计算规则、考勤扣款规则、奖金制度、调薪制度等，提出优化建议，创建专项需求，并通过薪酬系统工具自动落地，<span class="highlight">薪酬人员的工作效率提升50%和薪资计算准确性提升到100%</span>。</li>
+                        <li><span class="highlight">研究制定人事管理制度</span>：2019年撰写中国移动集团标准化组织管理、岗位管理、人事数据管理、权责管控制度规范15+，专业方案获集团客户认可。为伊利集团设计入职管理模式、任职资格管理模式，梳理人事流程8+。交付文档获客户肯定，持续签约。</li>
+                        <li><span class="highlight">实施落地人事管理规范</span>：2020年走访中国移动重庆、安徽、河南、海南、云南、新疆、西藏分公司，宣贯培训集团标准化人事制度规范，总计场次100+，解决省侧业务差异和提高业务水平，实现集团标准化管控，同时省侧公司个性化业务正常运转。</li>
+                        <li><span class="highlight">推进劳动用工管理</span>：2021年协助中移动分子公司人力部落实执行劳动用工管理制度，推进职位能上能下、员工能进能出、薪酬能高能低，设计方案、主动解决人事管理问题、检查改进、系统监控，使得分子公司完成集团工作要求，获得通报表扬。</li>
+                        <li><span class="highlight">设计HR管理模式以及HR系统落地解决方案</span>：2022年为中移动10+分公司和总部共享中心设计薪酬的共享服务模式。为中移动网络事业部设计从集团总部剥离方案。为在线公司和营销公司设计公司合并的人事解决方案等。成功按方案运行、剥离、合并。</li>
+                        <li><span class="highlight">负责全集团薪酬系统的薪资规则优化调整并落地系统</span>：推进月度薪资奖金社保核算，支撑中移动10+分公司的薪酬系统日常操作，解决薪资、奖金、社保、个税计算问题。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- UK Experience -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">咨询顾问</h3>
+                        <p class="timeline-company">英国梦达林国际咨询公司（伯明翰分公司）</p>
+                    </div>
+                    <span class="timeline-time">2015.09 - 2017.08</span>
+                </div>
+                <div class="timeline-content">
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">成为2015年全英国取得工作签证2000人之一。伯明翰分公司创始成员，负责业务经营和HR工作</p>
+                    <ul>
+                        <li><span class="highlight">从无到有搭建人力资源管理体系和制度</span>：与团队合作，制定符合英国政策法规的招聘制度、人才培养计划、绩效考核方案等，逐步实现公司制度正规化。</li>
+                        <li><span class="highlight">建设人才队伍</span>：落实招聘、入职、培训、离职工作。管理网站和开发招聘渠道，高效完成招聘任务。提出师徒制和离职面谈等方案，处理离职率问题，<span class="highlight">2年间由90%降至0</span>。</li>
+                        <li><span class="highlight">提升员工绩效</span>：解决员工业绩遇瓶颈问题，定期实施考核，独立开发培训活动，如月度营销成功案例分享、导师职业规划分享、周五办公室互动，被其他公司广泛采用。</li>
+                        <li><span class="highlight">建立外部的合作伙伴和公司宣传渠道</span>：主动与伯明翰、莱斯特、卡迪夫等高校和学者联合会接洽合作，受邀举办宣传讲座20次+，得到校方认可好评，扩大了公司知名度。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">个人技能</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>专业资质</h3>
+                <p>人力资源中级经济师，具备扎实的人力资源专业知识，有持续学习能力</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>数字化转型</h3>
+                <p>人力资源数字化转型的实操经验，从0到1搭建HR数智化平台</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h3>项目管理</h3>
+                <p>能主动发现问题解决问题，较强沟通能力、执行力、抗压力，有事业心</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>国际视野</h3>
+                <p>英国留学及工作经历，熟悉国际人力资源管理理念和最佳实践</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 杨舒涵 | HRIS专家 | 人力资源产品经理</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">联系电话：15012750510 | 邮箱：shuhan1514@126.com</p>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button visibility
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top functionality
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .edu-card, .skill-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
